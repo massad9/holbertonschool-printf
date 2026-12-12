@@ -45,6 +45,8 @@ int print_format(char c, va_list *args)
 		return (print_string(va_arg(*args, char *)));
 	if (c == '%')
 		return (print_char('%'));
+	if (c == 'd' || c == 'i')
+		return (print_int(va_arg(*args, int)));
 
 	/* unknown specifier: print it as it is */
 	print_char('%');
